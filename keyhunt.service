@@ -1,0 +1,18 @@
+[Unit]
+Description=keyhunt USB keystroke-injection defense daemon
+After=local-fs.target systemd-udevd.service
+Wants=usbguard.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+ExecStart=/usr/local/bin/keyhunt --config /etc/keyhunt/keyhunt.toml run
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=2
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

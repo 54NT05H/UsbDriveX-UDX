@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "name": "KeyHunt-EICAR-Test-Signature",
+      "description": "Standard harmless EICAR test string pattern for scanner verification",
+      "condition": "all",
+      "patterns": [
+        "X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR",
+        "STANDARD-ANTIVIRUS-TEST-FILE"
+      ]
+    },
+    {
+      "name": "KeyHunt-Harmless-Test-Marker",
+      "description": "Benign student-project test marker for unit and integration tests",
+      "condition": "any",
+      "patterns": [
+        "KEYHUNT_TEST_SIGNATURE_MARKER"
+      ]
+    },
+    {
+      "name": "Suspicious-Autorun-Script-Launch",
+      "description": "USB autorun.inf launching an executable or script",
+      "condition": "all",
+      "patterns": [
+        "[autorun]",
+        "shellexecute="
+      ]
+    },
+    {
+      "name": "Encoded-PowerShell-Invocation",
+      "description": "Script invoking PowerShell with hidden window and encoded command flags",
+      "condition": "at_least",
+      "min_matches": 2,
+      "patterns": [
+        "powershell",
+        "-encodedcommand",
+        "-windowstyle hidden",
+        "bypass"
+      ]
+    }
+  ]
+}
