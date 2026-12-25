@@ -54,7 +54,7 @@
 <main>
   <header>
     <div><div class="eyebrow">Code map · Windows desktop app</div><h1>KeyHunt, from launch to response</h1><p>Real modules from <code>keyhunt-win/</code>. Follow the arrows to see where input, scans, and UI actions go.</p></div>
-    <div class="stamp">35 Python files · 47 tracked files total</div>
+    <div class="stamp">35 Python files · 49 tracked files total</div>
   </header>
 
   <section class="diagram" aria-label="KeyHunt module architecture">
@@ -168,7 +168,7 @@
       <ul>
         <li><strong>35 Python files</strong> across app, GUI, core, tests, and demos</li>
         <li>5 Markdown docs, plus TOML, JSON, text rules, and a PyInstaller spec</li>
-        <li>47 files tracked in Git; includes a presentation deleted from the working tree</li>
+        <li>49 files tracked in Git, including the map HTML and preview image</li>
       </ul>
       <p>Counts use tracked file types, not lines of code. The PyInstaller <code>.spec</code> file is grouped with the Python code.</p>
     </article>
@@ -178,6 +178,7 @@
         <li><code>monitor.py</code> maps a hook event to the most recent Raw Input handle; that pairing can be wrong.</li>
         <li>Hook registration failures are not surfaced as a clear inactive state.</li>
         <li>The detector evaluation table is not reproduced by the checked-in smoke test.</li>
+        <li><code>docs/architecture.svg</code> is empty in the current tree.</li>
       </ul>
     </article>
   </section>
