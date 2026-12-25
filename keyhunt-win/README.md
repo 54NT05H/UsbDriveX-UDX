@@ -50,6 +50,22 @@ They exercise Windows' injected-input path; they do not create a physical USB HI
 
 The build is written to `dist\KeyHunt.exe`. Unsigned apps that use low-level keyboard hooks can trigger SmartScreen or antivirus warnings. If distributing a build, sign it when possible and publish a SHA-256 hash so recipients can verify the file.
 
+## Architecture
+
+![KeyHunt Module Architecture](docs/architecture.svg)
+
+Interactive HTML version: [docs/keyhunt-architecture.html](docs/keyhunt-architecture.html).
+
+### Start Reading Here
+1. `src/keyhunt/main.py` — Small executable entry point.
+2. `src/keyhunt/app.py` — Builds settings, services, and the main window.
+3. `src/keyhunt/gui/main_window.py` — Connects pages to core callbacks and Qt signals.
+4. `src/keyhunt/core/monitor.py` — Windows Raw Input + `WH_KEYBOARD_LL` hook + worker queue.
+
+### Known Scope & Next Improvements
+- `monitor.py` maps a hook event to the most recent Raw Input handle; multi-keyboard attribution still needs validation on real Windows hardware.
+- Hook registration failures are not yet surfaced as a distinct inactive state in the UI.
+
 ## Tests
 
 ```powershell

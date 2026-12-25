@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeyHunt | Architecture map</title>
+<style>
+  :root { color-scheme: dark; --bg:#0b1018; --panel:#111b27; --line:#27364a; --ink:#e8eef5; --soft:#a9bacb; --cyan:#67d9e8; --blue:#8aa9ff; --green:#8bd6ad; --amber:#f0c878; --pink:#f29ca7; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:28px; background:var(--bg); color:var(--ink); font:15px/1.55 'Segoe UI', system-ui, sans-serif; }
+  main { max-width:1180px; margin:auto; }
+  header { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; margin:4px 0 22px; }
+  h1 { margin:0; font-size:clamp(26px,4vw,38px); letter-spacing:-.04em; font-weight:650; }
+  h2 { margin:0 0 12px; font-size:17px; font-weight:620; }
+  p { margin:8px 0; color:var(--soft); }
+  .eyebrow { color:var(--cyan); text-transform:uppercase; letter-spacing:.13em; font-size:11px; font-weight:700; margin-bottom:5px; }
+  .stamp { border:1px solid var(--line); border-radius:999px; padding:6px 10px; color:var(--soft); font-size:12px; white-space:nowrap; }
+  .diagram { background:linear-gradient(145deg,#101925,#0d141e); border:1px solid var(--line); border-radius:16px; padding:12px; overflow:auto; box-shadow:0 18px 48px #0004; }
+  svg { display:block; width:100%; min-width:900px; height:auto; }
+  .lane { fill:#101a26; stroke:#243246; stroke-width:1; }
+  .lane-label { fill:#93a9bd; font-size:12px; font-weight:700; letter-spacing:1.3px; }
+  .node { fill:#142334; stroke:#42617b; stroke-width:1.4; rx:10; }
+  .node.ui { fill:#142632; stroke:var(--cyan); }
+  .node.core { fill:#172635; stroke:var(--blue); }
+  .node.policy { fill:#252317; stroke:var(--amber); }
+  .node.data { fill:#1b2923; stroke:var(--green); }
+  .node.platform { fill:#271c27; stroke:var(--pink); }
+  .title { fill:var(--ink); font-size:14px; font-weight:700; }
+  .path { fill:#a9bed0; font-size:10.5px; font-family:Consolas, 'Cascadia Code', monospace; }
+  .small { fill:#9eafc0; font-size:10px; }
+  .flow { fill:none; stroke:#71869a; stroke-width:1.8; marker-end:url(#arrow); }
+  .flow.ui-flow { stroke:var(--cyan); }
+  .flow.data-flow { stroke:var(--green); }
+  .flow.dashed { stroke-dasharray:5 5; }
+  .flow-label { fill:#b2c2d2; font-size:10px; }
+  .runner { fill:#fff; filter:drop-shadow(0 0 5px #fff); }
+  .cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:14px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; min-width:0; }
+  .card h2 { display:flex; align-items:center; gap:8px; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--cyan); box-shadow:0 0 10px #67d9e855; }
+  ul { padding-left:18px; margin:8px 0 0; color:var(--soft); }
+  li { margin:5px 0; }
+  code { color:#d6e5f4; font:12px/1.5 Consolas, 'Cascadia Code', monospace; overflow-wrap:anywhere; }
+  .steps { display:grid; gap:8px; }
+  .step { display:grid; grid-template-columns:24px 1fr; gap:8px; align-items:start; }
+  .num { color:var(--cyan); font:700 12px Consolas,monospace; padding-top:2px; }
+  .caveat { border-left:3px solid var(--amber); padding:10px 13px; margin-top:14px; background:#221f16; border-radius:0 9px 9px 0; color:#e7d5ac; }
+  .caveat strong { color:#ffe3a2; }
+  footer { color:#73869a; font-size:12px; margin:14px 2px 2px; }
+  @media (max-width:760px) { body { padding:16px; } header { align-items:flex-start; flex-direction:column; gap:10px; } .cards { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><div class="eyebrow">Code map · Windows desktop app</div><h1>KeyHunt, from launch to response</h1><p>Real modules from <code>keyhunt-win/</code>. Follow the arrows to see where input, scans, and UI actions go.</p></div>
+    <div class="stamp">35 Python files · 47 tracked files total</div>
+  </header>
+
+  <section class="diagram" aria-label="KeyHunt module architecture">
+  <svg viewBox="0 0 1120 610" role="img" aria-labelledby="svg-title svg-desc">
+    <title id="svg-title">KeyHunt module map</title>
+    <desc id="svg-desc">Application entry points wire the GUI to core monitoring, response, configuration, and scanning services.</desc>
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#91a6ba"/></marker>
+      <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#243142" stroke-width=".45"/></pattern>
+      <path id="keyboard-route" d="M 420 160 C 480 160 510 110 575 110"/>
+    </defs>
+    <rect width="1120" height="610" fill="url(#grid)" opacity=".38"/>
+    <rect class="lane" x="18" y="20" width="1084" height="135" rx="13"/>
+    <rect class="lane" x="18" y="174" width="1084" height="218" rx="13"/>
+    <rect class="lane" x="18" y="411" width="1084" height="178" rx="13"/>
+    <text class="lane-label" x="34" y="42">STARTUP + UI</text>
+    <text class="lane-label" x="34" y="196">KEYBOARD MONITORING + POLICY</text>
+    <text class="lane-label" x="34" y="433">FILE SCAN + SUPPORT</text>
+
+    <!-- Connections are behind the module boxes. -->
+    <path class="flow ui-flow" d="M205 89H244"/>
+    <path class="flow ui-flow" d="M390 113V131"/>
+    <path class="flow ui-flow" d="M535 90H575"/>
+    <path class="flow" d="M412 155V224H575"/>
+    <path class="flow" d="M697 154V221"/>
+    <path class="flow" d="M820 247H858"/>
+    <path class="flow" d="M969 279V303"/>
+    <path class="flow data-flow" d="M858 341H779"/>
+    <path class="flow ui-flow dashed" d="M858 330C740 330 693 146 535 146"/>
+    <path class="flow ui-flow" d="M425 357V462H575"/>
+    <path class="flow data-flow" d="M815 497H860"/>
+    <path class="flow data-flow dashed" d="M695 462V385H695"/>
+    <path class="flow dashed" d="M205 471H276V280H300"/>
+    <path class="flow dashed" d="M205 517H240V280H300"/>
+    <text class="flow-label" x="212" y="80">entry</text>
+    <text class="flow-label" x="542" y="81">app wires services</text>
+    <text class="flow-label" x="828" y="236">handle</text>
+    <text class="flow-label" x="974" y="294">finding</text>
+    <text class="flow-label" x="777" y="326">log</text>
+    <text class="flow-label" x="446" y="449">user starts scan</text>
+    <text class="flow-label" x="819" y="487">check rules</text>
+    <text class="flow-label" x="702" y="404">scan events</text>
+
+    <!-- Startup and UI -->
+    <rect class="node ui" x="55" y="61" width="150" height="58"/>
+    <text class="title" x="70" y="84">CLI entry</text><text class="path" x="70" y="102">src/keyhunt/main.py</text>
+    <rect class="node ui" x="245" y="61" width="145" height="58"/>
+    <text class="title" x="260" y="84">App bootstrap</text><text class="path" x="260" y="102">src/keyhunt/app.py</text>
+    <rect class="node ui" x="300" y="131" width="235" height="45"/>
+    <text class="title" x="315" y="151">MainWindow + page wiring</text><text class="path" x="315" y="166">src/keyhunt/gui/main_window.py</text>
+    <rect class="node ui" x="575" y="61" width="270" height="93"/>
+    <text class="title" x="592" y="83">GUI pages</text>
+    <text class="path" x="592" y="103">src/keyhunt/gui/</text>
+    <text class="path" x="592" y="120">dashboard.py · devices_page.py · scan_page.py</text>
+    <text class="path" x="592" y="137">events_page.py · settings_page.py · about_page.py</text>
+    <text class="small" x="861" y="90">QStackedWidget</text><text class="small" x="861" y="106">callbacks + Qt signals</text>
+
+    <!-- Keyboard path -->
+    <rect class="node core" x="300" y="221" width="235" height="74"/>
+    <text class="title" x="316" y="245">Keyboard monitor</text>
+    <text class="path" x="316" y="264">src/keyhunt/core/monitor.py</text>
+    <text class="small" x="316" y="281">Raw Input + low-level hook + worker queue</text>
+    <rect class="node policy" x="575" y="211" width="245" height="74"/>
+    <text class="title" x="591" y="235">Device gate + focus check</text>
+    <text class="path" x="591" y="254">src/keyhunt/core/gate.py</text>
+    <text class="path" x="591" y="270">src/keyhunt/core/focus.py</text>
+    <rect class="node core" x="858" y="211" width="220" height="68"/>
+    <text class="title" x="874" y="235">Timing / rate detectors</text>
+    <text class="path" x="874" y="254">src/keyhunt/core/detectors.py</text>
+    <text class="small" x="874" y="270">pure Python logic per device</text>
+    <rect class="node policy" x="858" y="303" width="220" height="76"/>
+    <text class="title" x="874" y="328">Response engine</text>
+    <text class="path" x="874" y="347">src/keyhunt/core/response.py</text>
+    <text class="small" x="874" y="365">mode, suppression, unlock flow</text>
+    <rect class="node data" x="575" y="325" width="204" height="60"/>
+    <text class="title" x="591" y="349">Event logger</text>
+    <text class="path" x="591" y="368">src/keyhunt/core/logger.py</text>
+    <circle class="runner" r="4"><animateMotion dur="1.15s" repeatCount="indefinite"><mpath href="#keyboard-route"/></animateMotion></circle>
+
+    <!-- Scan and support -->
+    <rect class="node ui" x="300" y="462" width="235" height="62"/>
+    <text class="title" x="316" y="486">Scan page</text><text class="path" x="316" y="505">src/keyhunt/gui/scan_page.py</text>
+    <rect class="node core" x="575" y="462" width="240" height="70"/>
+    <text class="title" x="591" y="486">DriveScanner · QThread</text>
+    <text class="path" x="591" y="505">src/keyhunt/core/scanner.py</text>
+    <text class="small" x="591" y="521">read-only walk · hashes · signatures</text>
+    <rect class="node data" x="860" y="462" width="218" height="70"/>
+    <text class="title" x="876" y="486">Local scan rules</text>
+    <text class="path" x="876" y="505">rules/default_rules.json</text>
+    <text class="path" x="876" y="521">rules/hash_blocklist.txt</text>
+    <rect class="node platform" x="55" y="452" width="150" height="56"/>
+    <text class="title" x="70" y="475">Settings</text><text class="path" x="70" y="493">src/keyhunt/core/config.py</text>
+    <rect class="node platform" x="55" y="518" width="150" height="48"/>
+    <text class="title" x="70" y="540">Windows API</text><text class="path" x="70" y="556">src/keyhunt/core/winapi.py</text>
+    <text class="small" x="234" y="548">Platform calls stay at the edge</text>
+  </svg>
+  </section>
+
+  <section class="cards">
+    <article class="card">
+      <h2><span class="dot"></span>Start reading here</h2>
+      <div class="steps">
+        <div class="step"><span class="num">01</span><div><code>src/keyhunt/main.py</code><p>Small executable entry point.</p></div></div>
+        <div class="step"><span class="num">02</span><div><code>src/keyhunt/app.py</code><p>Builds settings, services, and the window.</p></div></div>
+        <div class="step"><span class="num">03</span><div><code>src/keyhunt/gui/main_window.py</code><p>Connects pages to core callbacks and signals.</p></div></div>
+        <div class="step"><span class="num">04</span><div><code>src/keyhunt/core/monitor.py</code><p>Start here for the Windows keyboard path.</p></div></div>
+      </div>
+    </article>
+    <article class="card">
+      <h2><span class="dot" style="background:var(--green)"></span>Tracked repo mix</h2>
+      <ul>
+        <li><strong>35 Python files</strong> across app, GUI, core, tests, and demos</li>
+        <li>5 Markdown docs, plus TOML, JSON, text rules, and a PyInstaller spec</li>
+        <li>47 files tracked in Git; includes a presentation deleted from the working tree</li>
+      </ul>
+      <p>Counts are by tracked file type, not lines of code. `pygount` is not installed here.</p>
+    </article>
+    <article class="card">
+      <h2><span class="dot" style="background:var(--amber)"></span>Worth fixing next</h2>
+      <ul>
+        <li><code>monitor.py</code> maps a hook event to the most recent Raw Input handle; that pairing can be wrong.</li>
+        <li>Hook registration failures are not surfaced as a clear inactive state.</li>
+        <li>The detector evaluation table is not reproduced by the checked-in smoke test.</li>
+      </ul>
+    </article>
+  </section>
+  <div class="caveat"><strong>Scope:</strong> this map describes the current source paths and documented flow. The keyboard hook and multi-device attribution still need validation with real Windows hardware.</div>
+  <footer>Generated from the local `keyhunt-win` source tree · paths shown are repo-relative.</footer>
+</main>
+</body>
+</html>

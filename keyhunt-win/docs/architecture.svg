@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 610" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">KeyHunt module map</title>
+  <desc id="svg-desc">Application entry points wire the GUI to core monitoring, response, configuration, and scanning services.</desc>
+  <defs>
+    <style>
+      svg { background:#0d141e; font-family:'Segoe UI', system-ui, sans-serif; }
+      .lane { fill:#101a26; stroke:#243246; stroke-width:1; }
+      .lane-label { fill:#93a9bd; font-size:12px; font-weight:700; letter-spacing:1.3px; }
+      .node { fill:#142334; stroke:#42617b; stroke-width:1.4; rx:10; }
+      .node.ui { fill:#142632; stroke:#67d9e8; }
+      .node.core { fill:#172635; stroke:#8aa9ff; }
+      .node.policy { fill:#252317; stroke:#f0c878; }
+      .node.data { fill:#1b2923; stroke:#8bd6ad; }
+      .node.platform { fill:#271c27; stroke:#f29ca7; }
+      .title { fill:#e8eef5; font-size:14px; font-weight:700; }
+      .path { fill:#a9bed0; font-size:10.5px; font-family:Consolas, 'Cascadia Code', monospace; }
+      .small { fill:#9eafc0; font-size:10px; }
+      .flow { fill:none; stroke:#71869a; stroke-width:1.8; marker-end:url(#arrow); }
+      .flow.ui-flow { stroke:#67d9e8; }
+      .flow.data-flow { stroke:#8bd6ad; }
+      .flow.dashed { stroke-dasharray:5 5; }
+      .flow-label { fill:#b2c2d2; font-size:10px; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#91a6ba"/></marker>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#243142" stroke-width=".45"/></pattern>
+  </defs>
+  <rect width="1120" height="610" fill="#0d141e"/>
+  <rect width="1120" height="610" fill="url(#grid)" opacity=".38"/>
+  <rect class="lane" x="18" y="20" width="1084" height="135" rx="13"/>
+  <rect class="lane" x="18" y="174" width="1084" height="218" rx="13"/>
+  <rect class="lane" x="18" y="411" width="1084" height="178" rx="13"/>
+  <text class="lane-label" x="34" y="42">STARTUP + UI</text>
+  <text class="lane-label" x="34" y="196">KEYBOARD MONITORING + POLICY</text>
+  <text class="lane-label" x="34" y="433">FILE SCAN + SUPPORT</text>
+
+  <path class="flow ui-flow" d="M205 89H244"/>
+  <path class="flow ui-flow" d="M390 113V131"/>
+  <path class="flow ui-flow" d="M535 90H575"/>
+  <path class="flow" d="M412 155V224H575"/>
+  <path class="flow" d="M697 154V221"/>
+  <path class="flow" d="M820 247H858"/>
+  <path class="flow" d="M969 279V303"/>
+  <path class="flow data-flow" d="M858 341H779"/>
+  <path class="flow ui-flow dashed" d="M858 330C740 330 693 146 535 146"/>
+  <path class="flow ui-flow" d="M425 357V462H575"/>
+  <path class="flow data-flow" d="M815 497H860"/>
+  <path class="flow data-flow dashed" d="M695 462V385H695"/>
+  <path class="flow dashed" d="M205 471H276V280H300"/>
+  <path class="flow dashed" d="M205 517H240V280H300"/>
+  <text class="flow-label" x="212" y="80">entry</text>
+  <text class="flow-label" x="542" y="81">app wires services</text>
+  <text class="flow-label" x="828" y="236">handle</text>
+  <text class="flow-label" x="974" y="294">finding</text>
+  <text class="flow-label" x="777" y="326">log</text>
+  <text class="flow-label" x="446" y="449">user starts scan</text>
+  <text class="flow-label" x="819" y="487">check rules</text>
+  <text class="flow-label" x="702" y="404">scan events</text>
+
+  <rect class="node ui" x="55" y="61" width="150" height="58" rx="10"/>
+  <text class="title" x="70" y="84">CLI entry</text><text class="path" x="70" y="102">src/keyhunt/main.py</text>
+  <rect class="node ui" x="245" y="61" width="145" height="58" rx="10"/>
+  <text class="title" x="260" y="84">App bootstrap</text><text class="path" x="260" y="102">src/keyhunt/app.py</text>
+  <rect class="node ui" x="300" y="131" width="235" height="45" rx="10"/>
+  <text class="title" x="315" y="151">MainWindow + page wiring</text><text class="path" x="315" y="166">src/keyhunt/gui/main_window.py</text>
+  <rect class="node ui" x="575" y="61" width="270" height="93" rx="10"/>
+  <text class="title" x="592" y="83">GUI pages</text>
+  <text class="path" x="592" y="103">src/keyhunt/gui/</text>
+  <text class="path" x="592" y="120">dashboard.py · devices_page.py · scan_page.py</text>
+  <text class="path" x="592" y="137">events_page.py · settings_page.py · about_page.py</text>
+  <text class="small" x="861" y="90">QStackedWidget</text><text class="small" x="861" y="106">callbacks + Qt signals</text>
+
+  <rect class="node core" x="300" y="221" width="235" height="74" rx="10"/>
+  <text class="title" x="316" y="245">Keyboard monitor</text>
+  <text class="path" x="316" y="264">src/keyhunt/core/monitor.py</text>
+  <text class="small" x="316" y="281">Raw Input + low-level hook + worker queue</text>
+  <rect class="node policy" x="575" y="211" width="245" height="74" rx="10"/>
+  <text class="title" x="591" y="235">Device gate + focus check</text>
+  <text class="path" x="591" y="254">src/keyhunt/core/gate.py</text>
+  <text class="path" x="591" y="270">src/keyhunt/core/focus.py</text>
+  <rect class="node core" x="858" y="211" width="220" height="68" rx="10"/>
+  <text class="title" x="874" y="235">Timing / rate detectors</text>
+  <text class="path" x="874" y="254">src/keyhunt/core/detectors.py</text>
+  <text class="small" x="874" y="270">pure Python logic per device</text>
+  <rect class="node policy" x="858" y="303" width="220" height="76" rx="10"/>
+  <text class="title" x="874" y="328">Response engine</text>
+  <text class="path" x="874" y="347">src/keyhunt/core/response.py</text>
+  <text class="small" x="874" y="365">mode, suppression, unlock flow</text>
+  <rect class="node data" x="575" y="325" width="204" height="60" rx="10"/>
+  <text class="title" x="591" y="349">Event logger</text>
+  <text class="path" x="591" y="368">src/keyhunt/core/logger.py</text>
+
+  <rect class="node ui" x="300" y="462" width="235" height="62" rx="10"/>
+  <text class="title" x="316" y="486">Scan page</text><text class="path" x="316" y="505">src/keyhunt/gui/scan_page.py</text>
+  <rect class="node core" x="575" y="462" width="240" height="70" rx="10"/>
+  <text class="title" x="591" y="486">DriveScanner · QThread</text>
+  <text class="path" x="591" y="505">src/keyhunt/core/scanner.py</text>
+  <text class="small" x="591" y="521">read-only walk · hashes · signatures</text>
+  <rect class="node data" x="860" y="462" width="218" height="70" rx="10"/>
+  <text class="title" x="876" y="486">Local scan rules</text>
+  <text class="path" x="876" y="505">rules/default_rules.json</text>
+  <text class="path" x="876" y="521">rules/hash_blocklist.txt</text>
+  <rect class="node platform" x="55" y="452" width="150" height="56" rx="10"/>
+  <text class="title" x="70" y="475">Settings</text><text class="path" x="70" y="493">src/keyhunt/core/config.py</text>
+  <rect class="node platform" x="55" y="518" width="150" height="48" rx="10"/>
+  <text class="title" x="70" y="540">Windows API</text><text class="path" x="70" y="556">src/keyhunt/core/winapi.py</text>
+  <text class="small" x="234" y="548">Platform calls stay at the edge</text>
+</svg>
