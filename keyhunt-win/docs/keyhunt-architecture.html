@@ -26,7 +26,7 @@
   .node.data { fill:#1b2923; stroke:var(--green); }
   .node.platform { fill:#271c27; stroke:var(--pink); }
   .title { fill:var(--ink); font-size:14px; font-weight:700; }
-  .path { fill:#a9bed0; font-size:10.5px; font-family:Consolas, 'Cascadia Code', monospace; }
+  .path { fill:#a9bed0; font-size:9px; font-family:Consolas, 'Cascadia Code', monospace; }
   .small { fill:#9eafc0; font-size:10px; }
   .flow { fill:none; stroke:#71869a; stroke-width:1.8; marker-end:url(#arrow); }
   .flow.ui-flow { stroke:var(--cyan); }
@@ -90,12 +90,12 @@
     <path class="flow dashed" d="M205 471H276V280H300"/>
     <path class="flow dashed" d="M205 517H240V280H300"/>
     <text class="flow-label" x="212" y="80">entry</text>
-    <text class="flow-label" x="542" y="81">app wires services</text>
-    <text class="flow-label" x="828" y="236">handle</text>
+    <text class="flow-label" x="457" y="80">wire</text>
+    <text class="flow-label" x="828" y="236">event</text>
     <text class="flow-label" x="974" y="294">finding</text>
-    <text class="flow-label" x="777" y="326">log</text>
-    <text class="flow-label" x="446" y="449">user starts scan</text>
-    <text class="flow-label" x="819" y="487">check rules</text>
+    <text class="flow-label" x="817" y="326">log</text>
+    <text class="flow-label" x="446" y="449">start scan</text>
+    <text class="flow-label" x="824" y="487">rules</text>
     <text class="flow-label" x="702" y="404">scan events</text>
 
     <!-- Startup and UI -->
@@ -170,7 +170,7 @@
         <li>5 Markdown docs, plus TOML, JSON, text rules, and a PyInstaller spec</li>
         <li>47 files tracked in Git; includes a presentation deleted from the working tree</li>
       </ul>
-      <p>Counts are by tracked file type, not lines of code. `pygount` is not installed here.</p>
+      <p>Counts use tracked file types, not lines of code. The PyInstaller <code>.spec</code> file is grouped with the Python code.</p>
     </article>
     <article class="card">
       <h2><span class="dot" style="background:var(--amber)"></span>Worth fixing next</h2>

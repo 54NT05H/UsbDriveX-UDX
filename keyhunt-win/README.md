@@ -1,5 +1,9 @@
 # KeyHunt for Windows
 
+[![KeyHunt architecture map](docs/architecture-preview.png)](docs/keyhunt-architecture.html)
+
+*GitHub shows the screenshot; it does not run the HTML inside the README. The linked file is the standalone map source.*
+
 KeyHunt is a Windows 10/11 desktop app for watching keyboard input and checking files on removable drives. It uses timing and rate heuristics to flag automated keystroke bursts, and read-only hashes and signatures to find known file patterns. It is not an antivirus replacement.
 
 The keyboard hook runs in user mode. It can miss input before a finding is raised, and timing checks can be avoided. The file scanner only recognizes patterns in its local rules. Read [the threat model](docs/threat_model.md) before relying on it for a security decision.
@@ -49,22 +53,6 @@ They exercise Windows' injected-input path; they do not create a physical USB HI
 ```
 
 The build is written to `dist\KeyHunt.exe`. Unsigned apps that use low-level keyboard hooks can trigger SmartScreen or antivirus warnings. If distributing a build, sign it when possible and publish a SHA-256 hash so recipients can verify the file.
-
-## Architecture
-
-![KeyHunt Module Architecture](docs/architecture.svg)
-
-Interactive HTML version: [docs/keyhunt-architecture.html](docs/keyhunt-architecture.html).
-
-### Start Reading Here
-1. `src/keyhunt/main.py` — Small executable entry point.
-2. `src/keyhunt/app.py` — Builds settings, services, and the main window.
-3. `src/keyhunt/gui/main_window.py` — Connects pages to core callbacks and Qt signals.
-4. `src/keyhunt/core/monitor.py` — Windows Raw Input + `WH_KEYBOARD_LL` hook + worker queue.
-
-### Known Scope & Next Improvements
-- `monitor.py` maps a hook event to the most recent Raw Input handle; multi-keyboard attribution still needs validation on real Windows hardware.
-- Hook registration failures are not yet surfaced as a distinct inactive state in the UI.
 
 ## Tests
 
