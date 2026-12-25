@@ -1,4 +1,4 @@
-"""USB Drive Scan page with QThread worker, filters, cancellation, and CSV export."""
+"""Drive scanning controls and results table."""
 
 from __future__ import annotations
 

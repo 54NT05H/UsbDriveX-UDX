@@ -1,4 +1,4 @@
-"""Low-level WH_KEYBOARD_LL hook thread, Raw Input attribution, and worker thread."""
+"""Windows keyboard hook and event-processing worker."""
 
 from __future__ import annotations
 

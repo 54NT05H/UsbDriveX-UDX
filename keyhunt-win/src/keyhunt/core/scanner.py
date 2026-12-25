@@ -1,4 +1,4 @@
-"""Read-only signature & hash USB drive scanner (never executes or modifies files)."""
+"""Check files in a selected folder against local scan rules."""
 
 from __future__ import annotations
 

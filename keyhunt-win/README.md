@@ -1,58 +1,61 @@
 # KeyHunt for Windows
 
-**KeyHunt for Windows** is a Windows 10/11 (64-bit) PySide6 desktop application that detects and suppresses automated keystroke injection (Rubber Ducky style HID emulators) and scans removable USB drives for suspicious files using read-only signature and SHA-256 checks.
+KeyHunt is a Windows 10/11 desktop app for watching keyboard input and checking files on removable drives. It uses timing and rate heuristics to flag automated keystroke bursts, and read-only hashes and signatures to find known file patterns. It is not an antivirus replacement.
 
-## Honest Limits
-- **Keystroke timing checks are heuristics.** An attacker who randomizes delays sufficiently can evade them.
-- **User-mode reaction:** The app reacts to suspicious input via `WH_KEYBOARD_LL`, and a few keystrokes may get through before detection. Device allowlisting reduces this but does not remove it. For kernel/PnP-level control, see **Windows Device Installation Restrictions** (Group Policy) in [docs/threat_model.md](docs/threat_model.md).
-- **File scanning is signature-based.** It catches known patterns only, not new or heavily obfuscated malware. It is not a replacement for antivirus.
-- **Windows 10/11 64-bit only.** Wayland and Linux are out of scope for this build.
+The keyboard hook runs in user mode. It can miss input before a finding is raised, and timing checks can be avoided. The file scanner only recognizes patterns in its local rules. Read [the threat model](docs/threat_model.md) before relying on it for a security decision.
 
-## Installation (From Source)
+## Requirements
+
+- Windows 10 or 11, 64-bit
+- Python 3.11 or newer for a source install
+
+## Run from source
+
 ```powershell
 cd keyhunt-win
 python -m venv .venv
 .\.venv\Scripts\pip install -e ".[dev]"
-```
-
-Launch the GUI:
-```powershell
 .\.venv\Scripts\python -m keyhunt.main
 ```
 
-## First Run & Emergency Unlock
-- On first launch, the **First-Run Wizard** explains what KeyHunt does, offers an admin-free limited mode or UAC elevation, sets your **Paranoid** unlock password (stored as a salted `hashlib.scrypt` hash in `%APPDATA%\KeyHunt\settings.json`), and displays the emergency unlock hotkey:
-  **`Ctrl + Alt + Shift + K`** (always releases all locks and pauses protection).
+KeyHunt can run without elevation, but input blocking is disabled in limited mode. The app will offer to relaunch with administrator rights. It does not change Windows Group Policy.
 
-## Using Each Page
-- **Dashboard**: View the status banner (`PROTECTED`, `LOCKED`, `PAUSED`), current mode, findings today, last event, and toggle protection.
-- **Devices**: View connected Raw Input keyboards (`RIM_TYPEKEYBOARD`). Unknown devices appear highlighted in yellow and are suppressed until you click **Trust** or **Block**.
-- **Scan**: Select a removable drive (or browse a folder), click **Scan**, filter by `All` / `Suspicious` / `Matched`, **Cancel** anytime, or **Export CSV**.
-- **Events**: Live filterable view of `%APPDATA%\KeyHunt\logs\events.jsonl` (without typed characters). **Clear View** clears the table without deleting the log file.
-- **Settings**: Configure `protection_mode`, `block_seconds`, thresholds, `window_blacklist`, `autotype_allowlist`, scan options, and unlock password.
-- **About**: Summary of scope, honest limits, and emergency unlock hotkey.
+On first launch, the wizard explains the available modes, sets the Paranoid-mode unlock password, and shows the emergency hotkey: **Ctrl + Alt + Shift + K**. That shortcut releases locks and pauses protection.
 
-## Demo Tools (Harmless Text Only)
-KeyHunt uses **Win32 `SendInput`** (Option b) for the local demo; Windows marks `SendInput` events with `LLKHF_INJECTED`, which `monitor.py` attributes to `KeyHunt-Demo-Injected`. Tradeoff: this requires no external microcontroller hardware, though it exercises the injected-event path rather than a physical USB HID descriptor.
-> **Warning:** Both demo scripts emit synthetic keyboard input. Run them **only** on your own machine.
+## Using the app
+
+- **Dashboard** shows the current state, mode, recent findings, and protection toggle.
+- **Devices** lists keyboards. Unknown devices are shown for review; choose **Trust** or **Block** deliberately.
+- **Scan** checks a removable drive or selected folder. The scan is read-only; it does not run or remove files. You can cancel it or export the results as CSV.
+- **Events** shows the event log in `%APPDATA%\KeyHunt\logs\events.jsonl`. It does not record typed characters. **Clear View** only clears the table on screen.
+- **Settings** contains protection mode, thresholds, allowlists, scan options, and unlock-password controls.
+- **About** summarizes the app's scope and limitations.
+
+## Demo scripts
+
+The scripts in `demo/` generate synthetic keyboard input for local testing. Use them only on a machine you own, and close other apps where accidental typing would be a problem.
 
 ```powershell
 python demo/human_sim.py --text "hello"
 python demo/virtual_keyboard.py --text "hello" --interval-ms 5
 ```
 
-## Building the Single-File Executable (`KeyHunt.exe`)
+They exercise Windows' injected-input path; they do not create a physical USB HID device.
+
+## Build a single-file executable
+
 ```powershell
 .\.venv\Scripts\pyinstaller keyhunt.spec
 ```
-Output: `dist\KeyHunt.exe` (single-file, windowed, with `rules/` and `assets/` bundled).
 
-### SmartScreen & Antivirus Notice
-Unsigned executables using low-level keyboard hooks (`WH_KEYBOARD_LL`) commonly trigger **Windows SmartScreen** warnings and occasional heuristic antivirus false positives. If you have a code-signing certificate, sign `dist\KeyHunt.exe` with `signtool.exe`. Otherwise, publish and verify the SHA-256 hash of `dist\KeyHunt.exe` (e.g. `Get-FileHash dist\KeyHunt.exe -Algorithm SHA256`).
+The build is written to `dist\KeyHunt.exe`. Unsigned apps that use low-level keyboard hooks can trigger SmartScreen or antivirus warnings. If distributing a build, sign it when possible and publish a SHA-256 hash so recipients can verify the file.
 
-## Running Tests
+## Tests
+
 ```powershell
 .\.venv\Scripts\python -m pytest -v
 ```
 
-See [docs/architecture.md](docs/architecture.md), [docs/threat_model.md](docs/threat_model.md), [docs/evaluation.md](docs/evaluation.md), and [docs/user_guide.md](docs/user_guide.md).
+The tests include pure-logic checks and an offscreen GUI smoke test. The hardware hook and device attribution still need validation on Windows with real keyboards.
+
+More detail: [architecture](docs/architecture.md), [threat model](docs/threat_model.md), [detector evaluation](docs/evaluation.md), and [user guide](docs/user_guide.md).

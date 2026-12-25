@@ -1,4 +1,4 @@
-"""Append-only JSON Lines logger for KeyHunt for Windows."""
+"""Append structured events to a JSON Lines log."""
 
 from __future__ import annotations
 

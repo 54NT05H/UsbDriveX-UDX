@@ -1,4 +1,4 @@
-"""Configuration loader, validator, and salted scrypt password hashing."""
+"""Load, validate, and save settings and unlock-password data."""
 
 from __future__ import annotations
 

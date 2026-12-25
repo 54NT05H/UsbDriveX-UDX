@@ -1,4 +1,4 @@
-"""Device Gate: user-mode suppression of unapproved keyboards via WH_KEYBOARD_LL."""
+"""Track keyboard trust decisions and suppress unapproved devices."""
 
 from __future__ import annotations
 

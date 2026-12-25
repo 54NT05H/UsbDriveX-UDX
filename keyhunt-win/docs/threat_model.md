@@ -1,20 +1,17 @@
-# Threat Model (KeyHunt for Windows)
+# Threat model
 
-## Protected Assets
-- Interactive Windows 10/11 desktop session.
-- Privileged shells (`cmd.exe`, `powershell.exe`, `pwsh.exe`, `wt.exe`).
-- User workstations exposed to untrusted USB ports or removable drives.
+KeyHunt is intended for Windows 10/11 workstations where someone wants visibility into keyboard automation and suspicious files on removable media. It is a user-mode utility, not a complete endpoint security product.
 
-## Threats & Mitigations
-1. **Unapproved USB HID Emulators**:
-   - *Mitigation*: `core/devices.py` enumerates `RIM_TYPEKEYBOARD` devices via Raw Input; `core/gate.py` suppresses unknown devices through `WH_KEYBOARD_LL` until the user explicitly clicks **Trust**.
-   - *Optional Stronger Control*: Administrators can enable **Windows Device Installation Restrictions** via Group Policy (`gpedit.msc` -> Computer Configuration -> Administrative Templates -> System -> Device Installation -> Device Installation Restrictions) to block unapproved USB device IDs at the kernel/PnP level. KeyHunt does not automate Group Policy edits.
-2. **Automated Keystroke Bursts**:
-   - *Mitigation*: `SpeedDetector`, `TimingDetector`, and `RateDetector` flag machine-speed or machine-uniform typing, escalating to `paranoid` lock on 3 findings in 60s.
-3. **Suspicious Files on Removable USB Drives**:
-   - *Mitigation*: `core/scanner.py` performs read-only SHA-256 blocklist and JSON signature checks on mount or on demand, flagging risky extensions separately.
+## What it tries to address
 
-## Honest Limits
-- **User-mode hook race**: `WH_KEYBOARD_LL` runs in user mode; a few keystrokes may get through before detection or if KeyHunt is not elevated.
-- **Timing heuristics**: Randomized human-like delays can evade timing detectors.
-- **Signature-based scanning**: Catches known patterns only; not a replacement for full antivirus.
+- **Unapproved keyboard devices:** Raw Input enumeration and the low-level keyboard hook are used to identify and suppress unknown or blocked keyboards.
+- **Fast or highly regular key bursts:** speed, timing-variation, and rate heuristics can raise findings and trigger the configured response.
+- **Known suspicious file patterns:** a read-only scanner checks SHA-256 values and local byte-pattern rules, and separately flags selected executable/script extensions.
+
+## Limits and risks
+
+- **Device attribution is not dependable yet.** The hook event does not identify its Raw Input device. This build associates it with the most recently received Raw Input handle, which may belong to another keyboard. Per-device blocking needs Windows testing and more reliable event correlation.
+- **The hook is user-mode.** Input can arrive before KeyHunt reacts, and hook registration failures are not currently reported as a clear inactive state.
+- **Timing is only a heuristic.** Human typing varies, and automated input can vary its timing too. The synthetic evaluation does not show real-world accuracy.
+- **File signatures are limited.** Unknown malware and altered files may not match the local rules. KeyHunt does not replace antivirus or safe handling of removable media.
+- **Privileges matter.** In limited mode, input blocking is disabled. Windows Device Installation Restrictions can provide stronger device controls, but KeyHunt does not configure Group Policy.

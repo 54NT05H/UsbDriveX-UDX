@@ -1,4 +1,4 @@
-"""Settings page with validation, defaults reset, and password change."""
+"""Edit protection, scan, and unlock settings."""
 
 from __future__ import annotations
 

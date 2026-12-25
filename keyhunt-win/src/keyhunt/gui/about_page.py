@@ -1,4 +1,4 @@
-"""About page documenting protection scope, honest limits, and emergency hotkey."""
+"""Explain what KeyHunt does and where it falls short."""
 
 from __future__ import annotations
 

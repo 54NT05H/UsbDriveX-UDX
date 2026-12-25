@@ -1,16 +1,22 @@
-# KeyHunt for Windows User Guide
+# User guide
 
-## First Run
-1. Launch `KeyHunt.exe` (or `python -m keyhunt.main`).
-2. The **First-Run Wizard** explains what KeyHunt does, lets you relaunch as Administrator (or continue in admin-free limited mode), sets your Paranoid unlock password, and shows the emergency hotkey **`Ctrl+Alt+Shift+K`**.
+## First launch
+
+Start `KeyHunt.exe`, or run `python -m keyhunt.main` from the source environment. The first-run wizard explains the protection modes and asks you to set a password for Paranoid-mode unlocks.
+
+KeyHunt can run without administrator rights, but input blocking is disabled in that mode. If you want blocking, choose the administrator relaunch and approve the Windows UAC prompt. The emergency shortcut is **Ctrl + Alt + Shift + K**; it releases current locks and pauses protection.
 
 ## Pages
-- **Dashboard**: View protection status (`PROTECTED`, `LOCKED`, `PAUSED`), current mode, today's findings count, last event, and toggle protection.
-- **Devices**: View connected keyboards. Unknown devices are highlighted in yellow and suppressed until you click **Trust** or **Block**.
-- **Scan**: Select a removable USB drive (or browse any folder), click **Scan**, filter by `All` / `Suspicious` / `Matched`, **Cancel** at any time, or **Export CSV**.
-- **Events**: Live filterable view of `%APPDATA%\KeyHunt\logs\events.jsonl`. **Clear View** clears the table only without deleting the log file.
-- **Settings**: Configure protection mode, `block_seconds`, detector thresholds, `window_blacklist`, `autotype_allowlist`, scan options, and unlock password.
-- **About**: Review protection scope, honest limits, and the emergency unlock hotkey.
 
-## Emergency Unlock
-Press **`Ctrl+Alt+Shift+K`** at any time to immediately release all keyboard locks and pause protection.
+- **Dashboard:** protection state, active mode, today's findings, most recent event, and the protection toggle.
+- **Devices:** connected keyboards and their trust state. Check the device identity before choosing **Trust** or **Block**.
+- **Scan:** choose a removable drive or folder, start a read-only scan, and filter results by All, Suspicious, or Matched. You can cancel a scan or export its results to CSV.
+- **Events:** filter the event log at `%APPDATA%\KeyHunt\logs\events.jsonl`. Typed characters are not logged. **Clear View** clears the visible table, not the log file.
+- **Settings:** protection mode, response duration, detector thresholds, application lists, scan options, and unlock password.
+- **About:** scope, limitations, and emergency shortcut.
+
+## If something goes wrong
+
+If protection appears enabled but keyboard blocking does not work, check whether KeyHunt is running with administrator rights. The current build also does not report hook-registration failure as a distinct status, so a visible “protected” state is not proof that the Windows hook is active.
+
+An unsigned build may produce a SmartScreen or antivirus warning because of its low-level keyboard hook. Only run a build you trust. When sharing one, verify its publisher or SHA-256 hash.

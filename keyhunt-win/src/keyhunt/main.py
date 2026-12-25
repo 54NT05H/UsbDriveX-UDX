@@ -1,4 +1,4 @@
-"""Entry point for KeyHunt for Windows."""
+"""Start the desktop app from the command line."""
 
 from __future__ import annotations
 

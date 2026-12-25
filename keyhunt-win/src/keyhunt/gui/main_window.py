@@ -1,4 +1,4 @@
-"""Main application window with left sidebar navigation and thread-safe Qt signals."""
+"""Main window, page navigation, and service callbacks."""
 
 from __future__ import annotations
 

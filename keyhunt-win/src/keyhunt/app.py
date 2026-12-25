@@ -1,14 +1,14 @@
-"""Application bootstrap: elevation check, single-instance lock, crash handler."""
+"""Set up the Qt app, shared services, and event loop."""
 
 from __future__ import annotations
 
-import os
 import sys
+import threading
 import traceback
 from datetime import datetime, timezone
 from pathlib import Path
 
-from PySide6.QtCore import QLockFile, QTimer
+from PySide6.QtCore import QLockFile
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication, QMessageBox
 
@@ -123,10 +123,16 @@ def run_app(argv: list[str] | None = None) -> int:
         window_blacklist=settings.window_blacklist,
         autotype_allowlist=settings.autotype_allowlist,
     )
+    def _schedule_release(delay: float, fn) -> threading.Timer:
+        t = threading.Timer(delay, fn)
+        t.daemon = True
+        t.start()
+        return t
+
     response = ResponseEngine(
         settings=settings,
         logger=logger,
-        schedule_fn=lambda delay, fn: QTimer.singleShot(int(delay * 1000), fn),
+        schedule_fn=_schedule_release,
     )
     monitor = KeyboardMonitor(
         settings=settings,
